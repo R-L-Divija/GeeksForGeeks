@@ -1,57 +1,54 @@
-/*
+/* Node Structure
 class Node {
     int data;
     Node left, right;
 
-    public Node(int d) {
-        data = d;
+    Node(int val) {
+        data = val;
         left = right = null;
     }
-}
-*/
+} */
 
 class Solution {
     public boolean isL(Node root){
         return root.left==null&&root.right==null;
     }
-    public void aLeft(Node root,ArrayList<Integer>res){
+    public void aleft(Node root,ArrayList<Integer>ans){
         Node temp=root.left;
         while(temp!=null){
-        if(!isL(temp)){res.add(temp.data);}
+        if(!isL(temp))ans.add(temp.data);
         if(temp.left!=null)temp=temp.left;
         else temp=temp.right;}
     }
-     public void aright(Node root,ArrayList<Integer>res){
+    public void aright(Node root,ArrayList<Integer>ans){
         Node temp=root.right;
         Stack<Integer>st=new Stack<>();
         while(temp!=null){
-     if(!isL(temp))st.push(temp.data);
+        if(!isL(temp))st.push(temp.data);
         if(temp.right!=null)temp=temp.right;
         else temp=temp.left;
         }
-        
         while(!st.isEmpty()){
-            res.add(st.pop());
+            ans.add(st.pop());
         }
-     }
-     public void aleaf(Node root,ArrayList<Integer>res){
-         
+    }
+    public void aleaf(Node root,ArrayList<Integer>ans){
+        Node temp=root;
         if(isL(root)){
-            res.add(root.data);
-            return;}
-         if(root.left!=null)aleaf(root.left,res);
-          if(root.right!=null)aleaf(root.right,res);
-         
-     }
-    ArrayList<Integer> boundaryTraversal(Node root) {
-        ArrayList<Integer>res=new ArrayList<>();
-        if(!isL(root))res.add(root.data);
+            ans.add(root.data);
+            return;
+        }
+          if(temp.left!=null)aleaf(temp.left,ans);
+        if(temp.right!=null)aleaf(temp.right,ans);
+      
         
-        aLeft(root,res);
-        aleaf(root,res);
-        aright(root,res);
-        
-        return res;
-        
+    }
+    public ArrayList<Integer> boundaryTraversal(Node root) {
+        ArrayList<Integer>ans=new ArrayList<>();
+        if(!isL(root))ans.add(root.data);
+        aleft(root,ans);
+        aleaf(root,ans);
+        aright(root,ans);
+        return ans;
     }
 }

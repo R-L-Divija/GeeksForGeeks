@@ -1,34 +1,40 @@
 /*
+Definition for Node
 class Node {
     int data;
     Node left;
     Node right;
 
-    Node(int data) {
-        this.data = data;
-        left = null;
-        right = null;
+    Node(int val) {
+        data = val;
+        left = right = null;
+
     }
 }
 */
 
 class Solution {
     public ArrayList<Integer> bottomView(Node root) {
-       ArrayList<Integer>ans=new ArrayList<>();
-       Queue<Object[]>q=new LinkedList<>();
-       Map<Integer,Integer>map=new TreeMap<>();
-       q.offer(new Object[]{root,0});
-       while(!q.isEmpty()){
-           Object arr[]=q.poll();
-           Node node=(Node)arr[0];
-           int col=(int)arr[1];
-           map.put(col,node.data);
-           if(node.left!=null) q.offer(new Object[]{node.left,col-1});
-           if(node.right!=null) q.offer(new Object[]{node.right,col+1});
-       }
-       for(int x:map.values()){
-           ans.add(x);
-       }
-       return ans; 
+        // code here
+        ArrayList<Integer>ans=new ArrayList<>();
+        Map<Integer,Integer>map=new TreeMap<>();
+        Queue<Object[]>q=new LinkedList<>();
+        q.add(new Object[]{root,0});
+        while(!q.isEmpty()){
+            int s=q.size();
+            while(s-->0){
+                Object t[]=q.poll();
+                int col=(int)t[1];
+                Node node=(Node)t[0];
+                map.put(col,node.data);
+                if(node.left!=null)q.add(new Object[]{node.left,col-1});
+                 if(node.right!=null)q.add(new Object[]{node.right,col+1});
+            }
+        }
+        for(int e:map.values()){
+            ans.add(e);
+        }
+        return ans;
+        
     }
 }

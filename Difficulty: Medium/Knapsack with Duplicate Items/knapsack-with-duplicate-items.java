@@ -1,22 +1,25 @@
 class Solution {
-    public int func(int i,int w[],int v[],int s,int dp[][]){
-       if(s==0)return 0;
-       if(s<0)return Integer.MIN_VALUE;
-       if(i==w.length){
-            return 0;
-        }
-        if(dp[i][s]!=-1)return dp[i][s];
-        int t=v[i]+func(i,w,v,s-w[i],dp);
+    public int func(int i,int s,int tar,int val[],int wt[],int dp[][]){
+        if(s==tar||i==val.length)return 0;
+       if(dp[i][s]!=-1)return dp[i][s];
         
-        int nt=func(i+1,w,v,s,dp);
-        return dp[i][s]=Math.max(nt,t);
+        int t=Integer.MIN_VALUE;
+        if(s<=tar-wt[i]){
+         t=val[i]+func(i,s+wt[i],tar,val,wt,dp);
+        
+            }
+        
+        int nt=func(i+1,s,tar,val,wt,dp);
+        return dp[i][s]=Math.max(t,nt);
+        
     }
-    public int knapSack(int val[], int wt[], int capacity) {
-        int dp[][]=new int[wt.length][capacity+1];
-        for(int i=0;i<wt.length;i++){
+    public int knapSack(int val[], int wt[], int W) {
+        int dp[][]=new int[val.length][W+1];
+        for(int i=0;i<val.length;i++){
             Arrays.fill(dp[i],-1);
         }
-        return func(0,wt,val,capacity,dp);
+        int ans=func(0,0,W,val,wt,dp);
+        return (ans!=Integer.MIN_VALUE)?ans:0;
         
     }
 }

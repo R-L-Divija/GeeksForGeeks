@@ -1,24 +1,27 @@
 class Solution {
     public ArrayList<Integer> diffArray(int[] arr, int[][] opr) {
-        int n=arr.length;
-        int dif[]=new int[n];
-     for(int x[]:opr){
-         int l=x[0];
-         int r=x[1];
-         int v=x[2];
-         dif[l]+=v;
-         if(r+1<n){
-             dif[r+1]-=v;
-         }
-     }
-     int s=0;
-     for(int i=0;i<n;i++){
-         s+=dif[i];
-         arr[i]+=s;
-     }
+        // code here
         ArrayList<Integer>p=new ArrayList<>();
-        for(int x:arr){
-            p.add(x);
+        int n=arr.length;
+        int diff[]=new int[n];
+        
+        for(int i=0;i<opr.length;i++){
+            int x=opr[i][0];
+            int y=opr[i][1];
+            int z=opr[i][2];
+            
+                diff[x]+=z;
+                if(y+1<n){
+                diff[y+1]-=z;
+                    
+                }
+            
+        }
+        for(int i=1;i<arr.length;i++){
+            diff[i]=diff[i-1]+diff[i];
+        }
+        for(int i=0;i<arr.length;i++){
+            p.add(diff[i]+arr[i]);
         }
         return p;
     }

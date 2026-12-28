@@ -8,6 +8,7 @@ class Solution {
        int j=0;
        int max=0;
        int p=0;
+       
        while(i<n&&j<n){
            if(arr[i]<=dep[j]){
               p++; 
@@ -18,6 +19,7 @@ class Solution {
            }
            max=Math.max(max,p);
        }
+       
         return max;
     }
 }
